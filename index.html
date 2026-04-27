@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Whisper Wall — A Living Soundscape</title>
+  <meta name="description" content="A public soundscape where voices become ripples on a moonlit pond. Record a whisper. Hear the world breathe."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Stone arch frame -->
+  <div id="stone-arch"></div>
+  <div id="moonlight-glow"></div>
+
+  <!-- Header -->
+  <header id="site-header">
+    <h1>Whisper Wall</h1>
+    <p>A living soundscape</p>
+  </header>
+  <div id="stone-left"  class="stone-wall"></div>
+  <div id="stone-right" class="stone-wall"></div>
+
+  <!-- Three.js canvas host -->
+  <div id="canvas-container">
+    <canvas id="pond-canvas"></canvas>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="ripple-tooltip" class="hidden">
+    <span id="tt-name"></span>
+    <span id="tt-cat"></span>
+    <span id="tt-time"></span>
+  </div>
+
+  <!-- Mood counter -->
+  <div id="mood-counter">
+    <span data-cat="peaceful">🌊 <b id="cnt-peaceful">0</b></span>
+    <span data-cat="mysterious">🌙 <b id="cnt-mysterious">0</b></span>
+    <span data-cat="funny">😂 <b id="cnt-funny">0</b></span>
+    <span data-cat="sad">💧 <b id="cnt-sad">0</b></span>
+    <span data-cat="fierce">🔥 <b id="cnt-fierce">0</b></span>
+  </div>
+
+  <!-- Bottom record panel -->
+  <div id="record-panel">
+    <p id="panel-tagline">The pond listens. <em>Will you whisper?</em></p>
+    <button id="open-modal-btn">🎤 Add Your Whisper</button>
+  </div>
+
+  <!-- Recording modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <button id="modal-close">✕</button>
+      <h2>Release a Whisper</h2>
+
+      <div id="countdown-display" class="hidden">
+        <span id="countdown-num"></span>
+      </div>
+
+      <canvas id="waveform-canvas"></canvas>
+
+      <div id="rec-status">Press <strong>Record</strong> to begin</div>
+      <div id="rec-timer" class="hidden">⏺ <span id="rec-sec">0</span>s / 5s</div>
+
+      <div id="category-row">
+        <button class="cat-pill active" data-cat="peaceful">🌊 Peaceful</button>
+        <button class="cat-pill" data-cat="mysterious">🌙 Mysterious</button>
+        <button class="cat-pill" data-cat="funny">😂 Funny</button>
+        <button class="cat-pill" data-cat="sad">💧 Sad</button>
+        <button class="cat-pill" data-cat="fierce">🔥 Fierce</button>
+      </div>
+
+      <input id="whisper-name" type="text" maxlength="30" placeholder="Your name (optional)"/>
+
+      <div id="modal-actions">
+        <button id="record-btn">⏺ Record</button>
+        <button id="release-btn" disabled>RELEASE TO THE POND 🌊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
